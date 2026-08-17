@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_HOST=db
+      - DB_NAME=app_db
+      - DB_USER=flask_user
+      - DB_PASSWORD=flask_secure_pass
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: app_db
+      MYSQL_USER: flask_user
+      MYSQL_PASSWORD: flask_secure_pass
+      MYSQL_ROOT_PASSWORD: root_secure_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      # Mounts a volume to persist data across container restarts
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
