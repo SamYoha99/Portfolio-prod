@@ -24,10 +24,14 @@ def index():
     conn = get_db_connection()
     if conn:
         conn.close()
-        return jsonify({"status": "success", "message": "Successfully connected to the MySQL database!"})
+        # Modified for pipeline testing and portfolio branding
+        return jsonify({
+            "status": "success", 
+            "message": "Solaflix Database Online: Power Now, Pay Easy!"
+        })
     else:
         return jsonify({"status": "error", "message": "Failed to connect to the database."}), 500
-
+    
 if __name__ == '__main__':
     # Bind to 0.0.0.0 to allow external connections within the Docker container
     app.run(host='0.0.0.0', port=5000)
